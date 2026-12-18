@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import SectionTitle from '../ui/SectionTitle';
 
 const categories = [
-  { title: '3D Animation', desc: 'Characters & creatures brought to life with soul.', img: 'https://images.unsplash.com/photo-1618005182384-708c3312341d?w=800&q=80', to: '/portfolio?category=3D Animation' },
+  { title: '3D Animation', desc: 'Characters & creatures brought to life with soul.', img: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80', to: '/portfolio?category=3D Animation' },
   { title: 'CGI Environments', desc: 'Immersive worlds built from pure imagination.', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&q=80', to: '/portfolio?category=CGI Environments' },
   { title: 'VFX Compositing', desc: 'Seamless integration of the impossible.', img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80', to: '/portfolio?category=VFX' },
   { title: 'Film Editing', desc: 'Narrative-driven cuts with cinematic rhythm.', img: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&q=80', to: '/portfolio?category=Film Editing' },
