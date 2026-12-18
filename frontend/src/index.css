@@ -1,15 +1,12 @@
+/* 1. IMPORTS MUST BE AT THE VERY TOP */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* 2. TAILWIND DIRECTIVES */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ========================================
-   GLOBAL STYLES - MANOJ VISUALS
-   ======================================== */
-
-/* Import Inter font from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
-/* Base layer - applies to all elements */
+/* 3. GLOBAL STYLES */
 @layer base {
   * {
     margin: 0;
@@ -30,7 +27,6 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Custom scrollbar for cinematic feel */
   ::-webkit-scrollbar {
     width: 8px;
   }
@@ -49,9 +45,7 @@
   }
 }
 
-/* Component layer - reusable utility classes */
 @layer components {
-  /* Glassmorphism panel */
   .glass {
     background: rgba(17, 21, 34, 0.6);
     backdrop-filter: blur(12px);
@@ -59,32 +53,27 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  /* Primary button (orange) */
   .btn-primary {
     @apply px-6 py-3 bg-accent-orange text-white font-semibold rounded-lg
            hover:bg-opacity-90 transition-all duration-300
            hover:shadow-[0_0_20px_rgba(255,117,24,0.5)];
   }
 
-  /* Ghost button (purple outline) */
   .btn-ghost {
     @apply px-6 py-3 border border-accent-purple text-white font-semibold rounded-lg
            hover:bg-accent-purple hover:bg-opacity-20 transition-all duration-300;
   }
 
-  /* Section heading style */
   .section-heading {
     @apply text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight;
   }
 
-  /* Gradient text effect */
   .gradient-text {
     @apply bg-gradient-to-r from-accent-orange via-accent-purple to-accent-blue
            bg-clip-text text-transparent;
   }
 }
 
-/* Respect reduced motion preference for accessibility */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
