@@ -1,0 +1,31 @@
+# ============ ENVIRONMENT FILES (SECRETS) ============
+.env
+.env.local
+.env.production
+
+# ============ DEPENDENCIES ============
+node_modules/
+
+# ============ BUILD OUTPUT ============
+dist/
+build/
+
+# ============ EDITOR FILES ============
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ============ OS FILES ============
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============ LOGS ============
+logs/
+*.log
+npm-debug.log*
+
+# ============ UPLOADS (local dev only) ============
+uploads/
