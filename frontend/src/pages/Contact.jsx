@@ -23,14 +23,18 @@ const Contact = () => {
     resolver: zodResolver(contactSchema)
   });
 
-  const onSubmit = async (data) => {
+    const onSubmit = async (data) => {
     setIsSubmitting(true);
-    // Simulate API call (we will connect to backend in Phase 9)
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    toast.success('Message sent successfully! We will get back to you soon.');
-    reset();
-    setIsSubmitting(false);
+    try {
+      // Send data to backend
+      await api.post('/inquiries', data);
+      toast.success('Message sent successfully! We will get back to you soon.');
+      reset(); // Clear the form
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Failed to send message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

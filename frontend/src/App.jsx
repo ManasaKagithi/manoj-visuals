@@ -7,7 +7,7 @@ import AdminLayout from './components/admin/AdminLayout';
 import Home from './pages/Home';
 import Portfolio from './pages/Portfolio';
 import ProjectDetails from './pages/ProjectDetails';
-import Services from './pages/Services';
+import Services from './pages/Services'; // Public Services Page
 import ServiceDetails from './pages/ServiceDetails';
 import Showreel from './pages/Showreel';
 import About from './pages/About';
@@ -18,6 +18,9 @@ import Login from './pages/admin/Login';
 import Dashboard from './pages/admin/Dashboard';
 import Projects from './pages/admin/Projects';
 import ProjectForm from './pages/admin/ProjectForm';
+import AdminServices from './pages/admin/Services'; // ✅ Renamed to avoid collision
+import ServiceForm from './pages/admin/ServiceForm';
+import Inquiries from './pages/admin/Inquiries';
 
 function App() {
   return (
@@ -40,9 +43,10 @@ function App() {
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="projects" element={<Projects />} />
             <Route path="projects/new" element={<ProjectForm />} />
-            <Route path="services" element={<div className="text-white">Services Page (Coming Next)</div>} />
-            <Route path="inquiries" element={<div className="text-white">Inquiries Page (Coming Next)</div>} />
-            <Route path="settings" element={<div className="text-white">Settings Page (Coming Next)</div>} />
+            <Route path="services" element={<AdminServices />} /> {/* ✅ Uses renamed import */}
+            <Route path="services/new" element={<ServiceForm />} />
+            <Route path="inquiries" element={<Inquiries />} />
+            <Route path="settings" element={<div className="text-white p-10">Settings Page (Coming in Phase 11)</div>} />
           </Route>
         </Routes>
       </Router>

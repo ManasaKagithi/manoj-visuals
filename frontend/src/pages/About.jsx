@@ -1,21 +1,30 @@
 import { motion } from 'framer-motion';
 import { Target, Eye, Workflow, Wrench } from 'lucide-react';
 import Layout from '../components/layout/Layout';
-import { siteSettings } from '../utils/mockData';
+
+// Static data moved here from mockData
+const aboutData = {
+  vision: 'To be the leading creative studio in digital visual storytelling, pushing the boundaries of what is possible in animation and VFX.',
+  mission: 'To empower brands and filmmakers with cutting-edge visual solutions that captivate audiences and elevate narratives.',
+  process: [
+    { title: 'Discovery', desc: 'Understanding your vision and goals.' },
+    { title: 'Concept', desc: 'Developing the creative direction.' },
+    { title: 'Production', desc: 'Executing the technical and artistic work.' },
+    { title: 'Delivery', desc: 'Final review and asset handover.' }
+  ],
+  tools: ['Blender', 'Maya', 'Houdini', 'Nuke', 'After Effects', 'Unreal Engine', 'ZBrush', 'Substance Painter']
+};
 
 const About = () => {
-  const { about } = siteSettings;
-  
   const highlights = [
-    { icon: Eye, title: 'Our Vision', text: about.vision },
-    { icon: Target, title: 'Our Mission', text: about.mission },
+    { icon: Eye, title: 'Our Vision', text: aboutData.vision },
+    { icon: Target, title: 'Our Mission', text: aboutData.mission },
     { icon: Workflow, title: 'Our Process', text: 'A streamlined 4-step workflow ensuring quality and timely delivery.' },
     { icon: Wrench, title: 'Our Tools', text: 'Industry-leading software including Blender, Maya, Houdini, and Unreal Engine.' }
   ];
 
   return (
     <Layout>
-      {/* Hero */}
       <section className="pt-32 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-20">
           <h1 className="section-heading mb-6">About <span className="gradient-text">Manoj Visuals</span></h1>
@@ -25,7 +34,6 @@ const About = () => {
           </p>
         </div>
 
-        {/* Highlights Grid */}
         <div className="grid md:grid-cols-2 gap-8 mb-20">
           {highlights.map((item, i) => (
             <motion.div
@@ -45,11 +53,10 @@ const About = () => {
           ))}
         </div>
 
-        {/* Process Steps */}
         <div className="mb-20">
           <h2 className="text-3xl font-bold text-white text-center mb-12">Our Creative Process</h2>
           <div className="grid md:grid-cols-4 gap-6">
-            {about.process.map((step, i) => (
+            {aboutData.process.map((step, i) => (
               <motion.div
                 key={step.title}
                 initial={{ opacity: 0, y: 30 }}
@@ -68,11 +75,10 @@ const About = () => {
           </div>
         </div>
 
-        {/* Tools */}
         <div>
           <h2 className="text-3xl font-bold text-white text-center mb-12">Software & Tools</h2>
           <div className="flex flex-wrap justify-center gap-4">
-            {about.tools.map((tool, i) => (
+            {aboutData.tools.map((tool, i) => (
               <motion.span
                 key={tool}
                 initial={{ opacity: 0, scale: 0.9 }}
