@@ -18,7 +18,6 @@ const Hero = () => (
           Turning Ideas Into Stunning Visual Experiences. We craft cinematic worlds, breathtaking VFX, and compelling digital stories.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link to="/reel" className="btn-primary flex items-center gap-2"><Play size={18} className="fill-current" /> Watch Showreel</Link>
           <Link to="/portfolio" className="btn-ghost flex items-center gap-2 group">
             Explore Projects <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
           </Link>
