@@ -7,7 +7,6 @@ const Hero = () => (
     <div className="absolute inset-0 bg-gradient-to-b from-primary-bg/80 via-primary-bg/60 to-primary-bg z-10" />
     <div
       className="absolute inset-0 z-0 bg-cover bg-center opacity-40"
-      style={{ backgroundImage: "url('https://images.unsplash.com/photo-1535016120720-40c646be5580?q=80&w=2070&auto=format&fit=crop')" }}
     />
     <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: 'easeOut' }}>
