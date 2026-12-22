@@ -57,7 +57,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-gray-500 text-sm">Email</p>
-                    <p className="text-white font-medium">hello@manojvisuals.com</p>
+                    <p className="text-white font-medium">erlamanojreddy@gmail.com</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
@@ -66,7 +66,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-gray-500 text-sm">Phone</p>
-                    <p className="text-white font-medium">+91 98765 43210</p>
+                    <p className="text-white font-medium">+91 75695 58941</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
