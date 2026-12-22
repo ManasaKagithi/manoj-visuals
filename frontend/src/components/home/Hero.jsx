@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 const Hero = () => (
   <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-    <div className="absolute inset-0 bg-gradient-to-b from-primary-bg/80 via-primary-bg/60 to-primary-bg z-10" />
+    <div  />
     <div
       className="absolute inset-0 z-0 bg-cover bg-center opacity-40"
     />
