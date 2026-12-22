@@ -19,7 +19,6 @@ const Navbar = () => {
     { name: 'Work', path: '/portfolio' },
     { name: 'Services', path: '/services' },
     { name: 'About', path: '/about' },
-    { name: 'Reel', path: '/reel' },
     { name: 'Contact', path: '/contact' },
   ];
 

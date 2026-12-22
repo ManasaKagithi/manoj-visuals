@@ -9,7 +9,7 @@ import Portfolio from './pages/Portfolio';
 import ProjectDetails from './pages/ProjectDetails';
 import Services from './pages/Services'; // Public Services Page
 import ServiceDetails from './pages/ServiceDetails';
-import Showreel from './pages/Showreel';
+
 import About from './pages/About';
 import Contact from './pages/Contact';
 
@@ -34,7 +34,7 @@ function App() {
           <Route path="/portfolio/:slug" element={<ProjectDetails />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/:slug" element={<ServiceDetails />} />
-          <Route path="/reel" element={<Showreel />} />
+          {/* <Route path="/reel" element={<Showreel />} /> */}
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           
