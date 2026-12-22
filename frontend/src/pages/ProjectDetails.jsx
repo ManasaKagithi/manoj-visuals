@@ -66,15 +66,35 @@ const ProjectDetails = () => {
 
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-3 gap-12">
-          <div className="md:col-span-2">
+                    <div className="md:col-span-2">
             <h2 className="text-2xl font-bold text-white mb-6">About the Project</h2>
             <p className="text-gray-300 leading-relaxed text-lg mb-8">{project.description}</p>
             
+            {/* Video Player */}
             {project.video?.url && (
               <div className="mb-8">
                 <h3 className="text-xl font-bold text-white mb-4">Project Video</h3>
                 <div className="aspect-video rounded-lg overflow-hidden bg-black">
                   <video src={project.video.url} controls className="w-full h-full object-cover" />
+                </div>
+              </div>
+            )}
+
+            {/* ✅ IMAGE GALLERY INSERTED HERE */}
+            {project.gallery && project.gallery.length > 0 && (
+              <div className="mb-8">
+                <h3 className="text-xl font-bold text-white mb-4">Project Gallery</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {project.gallery.map((img, i) => (
+                    <div key={i} className="aspect-video rounded-lg overflow-hidden border border-white/10 group">
+                      <img 
+                        src={img.url || img} // Handles both objects and plain strings
+                        alt={`${project.title} ${i + 1}`} 
+                        loading="lazy" 
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
             )}

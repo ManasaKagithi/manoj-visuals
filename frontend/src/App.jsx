@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/admin/ProtectedRoute';
 import AdminLayout from './components/admin/AdminLayout';
-
+import Preloader from './components/layout/Preloader'; 
 // Public Pages
 import Home from './pages/Home';
 import Portfolio from './pages/Portfolio';
@@ -26,6 +26,7 @@ function App() {
   return (
     <AuthProvider>
       <Router>
+        <Preloader />
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Home />} />
