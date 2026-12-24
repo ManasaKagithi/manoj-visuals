@@ -23,7 +23,6 @@ const ServicesPreview = () => (
             </div>
             <h3 className="text-lg font-bold text-white mb-2">{s.title}</h3>
             <p className="text-gray-400 text-sm mb-4">{s.desc}</p>
-            <Link to="/services" className="text-accent-blue text-sm hover:underline">Learn More →</Link>
           </motion.div>
         ))}
       </div>
