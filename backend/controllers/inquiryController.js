@@ -1,10 +1,15 @@
 import Inquiry from '../models/Inquiry.js';
+import { sendInquiryNotification } from '../services/emailService.js';
 
 // @desc    Submit contact form (Public)
 // @route   POST /api/inquiries
 export const createInquiry = async (req, res) => {
   try {
     const inquiry = await Inquiry.create(req.body);
+    
+    // Send email notification in the background (don't await it)
+    sendInquiryNotification(req.body).catch(err => console.error('Email error:', err));
+
     res.status(201).json({ 
       success: true, 
       message: 'Inquiry submitted successfully. We will get back to you soon!',
@@ -15,7 +20,7 @@ export const createInquiry = async (req, res) => {
   }
 };
 
-// @desc    Get all inquiries (Admin only - we will protect this in Phase 7)
+// @desc    Get all inquiries (Admin only)
 // @route   GET /api/inquiries
 export const getInquiries = async (req, res) => {
   try {

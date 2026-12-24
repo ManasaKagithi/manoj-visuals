@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import api from '../../services/api';
-import { Trash2, Eye, CheckCircle } from 'lucide-react';
+import { Trash2, Mail, ExternalLink } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const Inquiries = () => {
@@ -25,7 +25,7 @@ const Inquiries = () => {
   const handleStatusChange = async (id, newStatus) => {
     try {
       await api.patch(`/inquiries/${id}`, { status: newStatus });
-      toast.success('Status updated');
+      toast.success(`Status updated to ${newStatus}`);
       fetchInquiries();
     } catch (error) {
       toast.error('Failed to update status');
@@ -41,6 +41,13 @@ const Inquiries = () => {
     } catch (error) {
       toast.error('Failed to delete inquiry');
     }
+  };
+
+  // Function to open email client
+  const handleReply = (inquiry) => {
+    const subject = encodeURIComponent(`Re: Your inquiry about ${inquiry.serviceRequired || 'our services'}`);
+    const body = encodeURIComponent(`Hi ${inquiry.name},\n\nThank you for reaching out to Manoj Visuals. We received your message regarding "${inquiry.message.substring(0, 50)}...".\n\nWe will get back to you shortly.\n\nBest regards,\nManoj Visuals Team`);
+    window.location.href = `mailto:${inquiry.email}?subject=${subject}&body=${body}`;
   };
 
   const getStatusColor = (status) => {
@@ -63,7 +70,7 @@ const Inquiries = () => {
         </div>
       ) : inquiries.length === 0 ? (
         <div className="glass rounded-xl p-12 text-center">
-          <p className="text-gray-400 text-lg">No inquiries yet. When clients contact you, they will appear here.</p>
+          <p className="text-gray-400 text-lg">No inquiries yet.</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -84,16 +91,26 @@ const Inquiries = () => {
               </div>
               
               <div className="flex flex-col gap-2 md:items-end">
-                <select
-                  value={inq.status}
-                  onChange={(e) => handleStatusChange(inq._id, e.target.value)}
-                  className="bg-primary-bg border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-accent-orange"
-                >
-                  <option>New</option>
-                  <option>Contacted</option>
-                  <option>In Progress</option>
-                  <option>Completed</option>
-                </select>
+                <div className="flex gap-2">
+                  {/* ✅ NEW: Reply Button */}
+                  <button
+                    onClick={() => handleReply(inq)}
+                    className="flex items-center gap-2 px-3 py-2 bg-accent-orange/20 text-accent-orange rounded-lg hover:bg-accent-orange hover:text-white transition-colors text-sm"
+                  >
+                    <Mail size={16} /> Reply
+                  </button>
+                  
+                  <select
+                    value={inq.status}
+                    onChange={(e) => handleStatusChange(inq._id, e.target.value)}
+                    className="bg-primary-bg border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-accent-orange"
+                  >
+                    <option>New</option>
+                    <option>Contacted</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                  </select>
+                </div>
                 <button
                   onClick={() => handleDelete(inq._id)}
                   className="p-2 text-gray-400 hover:text-red-400 transition-colors"

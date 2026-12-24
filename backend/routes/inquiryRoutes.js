@@ -1,19 +1,20 @@
 import express from 'express';
-import { 
-  createInquiry, 
-  getInquiries, 
-  updateInquiryStatus, 
-  deleteInquiry 
+import {
+  createInquiry,
+  getInquiries,
+  updateInquiryStatus,
+  deleteInquiry
 } from '../controllers/inquiryController.js';
+import { protect } from '../middleware/auth.js';
 
 const router = express.Router();
 
-router.route('/')
-  .post(createInquiry)
-  .get(getInquiries); // Later: add auth middleware here
+// PUBLIC - anyone can submit the contact form
+router.post('/', createInquiry);
 
-router.route('/:id')
-  .patch(updateInquiryStatus) // Later: add auth middleware here
-  .delete(deleteInquiry);     // Later: add auth middleware here
+// ADMIN ONLY - view, change status, delete
+router.get('/', protect, getInquiries);
+router.patch('/:id', protect, updateInquiryStatus);
+router.delete('/:id', protect, deleteInquiry);
 
 export default router;

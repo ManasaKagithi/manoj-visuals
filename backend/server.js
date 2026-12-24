@@ -2,6 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
 import connectDB from './config/db.js';
 
 // Import Routes
@@ -10,6 +11,7 @@ import serviceRoutes from './routes/serviceRoutes.js';
 import inquiryRoutes from './routes/inquiryRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import mediaRoutes from './routes/mediaRoutes.js';
+
 // Import Middleware
 import { protect } from './middleware/auth.js';
 
@@ -27,6 +29,15 @@ app.use(cors({
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
+// Rate limiter for contact form (anti-spam)
+const inquiryLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 5, // 5 submissions per IP per 15 minutes
+  message: { success: false, message: 'Too many inquiries from this IP, please try again later.' },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 // ============ ROUTES ============
 app.get('/', (req, res) => {
   res.json({ success: true, message: '🎬 MANOJ VISUALS API is running' });
@@ -38,11 +49,14 @@ app.get('/api/health', (req, res) => {
 
 // Public Routes
 app.use('/api/auth', authRoutes);
-app.use('/api/media', mediaRoutes);
+app.use('/api/media', protect, mediaRoutes); 
+
+// Public contact form (rate limited but NOT auth-protected)
+app.use('/api/inquiries', inquiryLimiter, inquiryRoutes);
+
 // Protected Routes (Admin Only)
 app.use('/api/projects', protect, projectRoutes);
 app.use('/api/services', protect, serviceRoutes);
-app.use('/api/inquiries', protect, inquiryRoutes);
 
 // ============ ERROR HANDLERS ============
 app.use((req, res) => res.status(404).json({ success: false, message: 'Route not found' }));

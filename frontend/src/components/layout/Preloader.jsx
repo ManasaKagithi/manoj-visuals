@@ -1,24 +1,26 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+// ===== CONFIG =====
+const VIDEO_URL = 'https://res.cloudinary.com/pgfijp7f/video/upload/q_auto:eco,vc_h264/background_video.mp4';
+const DURATION = 6000;
+const SKIP_KEY = 'hasSeenIntro';
+const REDUCE = typeof window !== 'undefined'
+  && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ==================
+
 const Preloader = () => {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    // Check if user has seen the intro before
-    const hasSeenIntro = sessionStorage.getItem('hasSeenIntro');
-    
-    if (hasSeenIntro) {
+    if (REDUCE || sessionStorage.getItem(SKIP_KEY)) {
       setIsVisible(false);
       return;
     }
-
-    // Hide preloader after 4 seconds
     const timer = setTimeout(() => {
       setIsVisible(false);
-      sessionStorage.setItem('hasSeenIntro', 'true');
-    }, 4000);
-
+      sessionStorage.setItem(SKIP_KEY, 'true');
+    }, DURATION);
     return () => clearTimeout(timer);
   }, []);
 
@@ -30,6 +32,20 @@ const Preloader = () => {
           exit={{ opacity: 0, transition: { duration: 0.8 } }}
           className="fixed inset-0 z-[9999] bg-primary-bg flex items-center justify-center overflow-hidden"
         >
+          {/* Video Layer */}
+          <video
+            src={VIDEO_URL}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onError={() => setIsVisible(false)}
+            className="absolute inset-0 w-full h-full object-cover opacity-50"
+          />
+
+          <div className="absolute inset-0 bg-primary-bg/30 pointer-events-none" />
+
           {/* Animated Background Grid */}
           <div className="absolute inset-0 opacity-20">
             <div className="absolute inset-0 bg-[linear-gradient(rgba(255,117,24,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,117,24,0.1)_1px,transparent_1px)] bg-[size:50px_50px]" />
@@ -43,36 +59,12 @@ const Preloader = () => {
             className="absolute left-10 top-1/2 -translate-y-1/2 hidden lg:block"
           >
             <svg width="200" height="300" viewBox="0 0 200 300" className="text-accent-blue">
-              <path
-                d="M100,50 Q150,80 150,150 Q150,220 100,250 Q50,220 50,150 Q50,80 100,50"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeDasharray="5,5"
-              />
+              <path d="M100,50 Q150,80 150,150 Q150,220 100,250 Q50,220 50,150 Q50,80 100,50" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="5,5" />
               <circle cx="80" cy="130" r="8" fill="none" stroke="currentColor" strokeWidth="1" />
               <circle cx="120" cy="130" r="8" fill="none" stroke="currentColor" strokeWidth="1" />
               <path d="M90,170 Q100,180 110,170" fill="none" stroke="currentColor" strokeWidth="1" />
               <path d="M70,200 Q100,220 130,200" fill="none" stroke="currentColor" strokeWidth="1" />
             </svg>
-          </motion.div>
-
-          {/* Film Strip (Top) */}
-          <motion.div
-            initial={{ opacity: 0, y: -50 }}
-            animate={{ opacity: 0.4, y: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="absolute top-20 left-1/2 -translate-x-1/2 flex gap-2"
-          >
-            {[...Array(8)].map((_, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 + i * 0.1 }}
-                className="w-12 h-16 border-2 border-white/30 bg-white/5"
-              />
-            ))}
           </motion.div>
 
           {/* Dragon Silhouette (Right Side) */}
@@ -83,11 +75,7 @@ const Preloader = () => {
             className="absolute right-10 top-1/2 -translate-y-1/2 hidden lg:block"
           >
             <svg width="250" height="300" viewBox="0 0 250 300" className="text-accent-orange">
-              <path
-                d="M125,50 Q180,80 200,150 Q220,220 180,250 Q150,270 125,250 Q100,270 70,250 Q30,220 50,150 Q70,80 125,50"
-                fill="currentColor"
-                opacity="0.3"
-              />
+              <path d="M125,50 Q180,80 200,150 Q220,220 180,250 Q150,270 125,250 Q100,270 70,250 Q30,220 50,150 Q70,80 125,50" fill="currentColor" opacity="0.3" />
               <circle cx="100" cy="130" r="5" fill="#FF7518" />
               <circle cx="150" cy="130" r="5" fill="#FF7518" />
               <path d="M110,180 Q125,190 140,180" fill="none" stroke="#FF7518" strokeWidth="2" />
@@ -97,29 +85,12 @@ const Preloader = () => {
           {/* Fire Particles */}
           <div className="absolute inset-0 pointer-events-none">
             {[...Array(20)].map((_, i) => (
-              <motion.div
-                key={i}
-                initial={{
-                  opacity: 0,
-                  y: 100,
-                  x: Math.random() * window.innerWidth,
-                }}
-                animate={{
-                  opacity: [0, 1, 0],
-                  y: -200,
-                  x: Math.random() * window.innerWidth + (Math.random() - 0.5) * 100,
-                }}
-                transition={{
-                  duration: 2 + Math.random() * 2,
-                  delay: Math.random() * 2,
-                  repeat: Infinity,
-                  ease: 'easeOut',
-                }}
+              <motion.div key={i}
+                initial={{ opacity: 0, y: 100, x: Math.random() * window.innerWidth }}
+                animate={{ opacity: [0, 1, 0], y: -200, x: Math.random() * window.innerWidth + (Math.random() - 0.5) * 100 }}
+                transition={{ duration: 2 + Math.random() * 2, delay: Math.random() * 2, repeat: Infinity, ease: 'easeOut' }}
                 className="absolute w-2 h-2 rounded-full bg-accent-orange"
-                style={{
-                  boxShadow: '0 0 10px #FF7518',
-                }}
-              />
+                style={{ boxShadow: '0 0 10px #FF7518' }} />
             ))}
           </div>
 

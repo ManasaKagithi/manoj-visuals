@@ -9,18 +9,15 @@ const seedAdmin = async () => {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('✅ MongoDB Connected');
 
-    // Check if admin already exists
-    const existingAdmin = await Admin.findOne({ email: 'admin@manojvisuals.com' });
-    if (existingAdmin) {
-      console.log('⚠️ Admin already exists');
-      process.exit();
-    }
+    // Remove any existing admin so we get a clean, single login
+    await Admin.deleteMany({});
+    console.log('🗑️  Cleared old admins');
 
-    // Create admin
+    // Create YOUR admin with YOUR email + password
     const admin = await Admin.create({
-      name: 'Manoj Admin',
-      email: 'admin@manojvisuals.com',
-      password: 'Admin123!', // Change this later
+      name: 'Manoj Reddy',
+      email: 'erlamanojreddy@gmail.com',   // your login email
+      password: 'manoj123',                 // your login password (min 6 chars)
       role: 'superadmin'
     });
 
